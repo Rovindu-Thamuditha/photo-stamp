@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -36,23 +37,15 @@ export default function Home() {
 
   return (
     <SidebarProvider>
-      {hasPhotos && (
-        <Sidebar side="right" className="transition-all duration-300">
-          <SettingsPanel
-            config={globalTextConfig}
-            onConfigChange={handleUpdateGlobalConfig}
-            onSave={handleSaveConfig}
-            isSaving={isProcessing}
-          />
-        </Sidebar>
-      )}
-      <SidebarInset className="bg-background/95">
-        <div className="flex flex-col h-dvh">
+      <SidebarInset>
+        <div className="flex flex-col h-dvh bg-background/95">
           <AppHeader>
             {hasPhotos && (
-              <SidebarTrigger>
-                <Settings className="h-5 w-5" />
-                <span className="sr-only">Toggle settings</span>
+              <SidebarTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Settings className="h-5 w-5" />
+                  <span className="sr-only">Toggle settings</span>
+                </Button>
               </SidebarTrigger>
             )}
           </AppHeader>
@@ -106,6 +99,16 @@ export default function Home() {
           </main>
         </div>
       </SidebarInset>
+       {hasPhotos && (
+        <Sidebar side="right" className="transition-all duration-300">
+          <SettingsPanel
+            config={globalTextConfig}
+            onConfigChange={handleUpdateGlobalConfig}
+            onSave={handleSaveConfig}
+            isSaving={isProcessing}
+          />
+        </Sidebar>
+      )}
     </SidebarProvider>
   );
 }
