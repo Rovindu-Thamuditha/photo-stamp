@@ -2,7 +2,7 @@ export interface TextConfig {
   text: string;
   fontSize: number;
   color: string;
-  position: { x: number; y: number }; // Position in pixels from top-left
+  position: { x: number | null; y: number | null }; // Position in pixels from top-left, null for auto
 }
 
 export interface Photo {

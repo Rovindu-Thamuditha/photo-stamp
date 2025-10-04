@@ -15,7 +15,7 @@ const DEFAULT_TEXT_CONFIG: TextConfig = {
   text: "RahulaCollege",
   fontSize: 48,
   color: "#FFFFFF",
-  position: { x: 30, y: 30 },
+  position: { x: null, y: null }, // Centered by default
 };
 
 export function usePhotoEditor() {
@@ -49,6 +49,25 @@ export function usePhotoEditor() {
     };
     loadConfig();
   }, [toast]);
+  
+  const getTextConfigForPhoto = (photo: Photo): TextConfig => {
+    const config = { ...photo.config };
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return config;
+
+    ctx.font = `${config.fontSize}px Orbitron`;
+    const textMetrics = ctx.measureText(config.text.toUpperCase());
+    const textWidth = textMetrics.width;
+
+    if (config.position.x === null) {
+      config.position.x = (photo.width - textWidth) / 2;
+    }
+    if (config.position.y === null) {
+      config.position.y = photo.height - config.fontSize - 30;
+    }
+    return config;
+  }
 
   const handlePhotoUpload = React.useCallback(
     (files: FileList) => {
@@ -134,15 +153,14 @@ export function usePhotoEditor() {
   };
 
   const handleUpdateGlobalConfig = (newConfig: Partial<TextConfig>) => {
-    const updatedConfig = { ...globalTextConfig, ...newConfig };
+    // When text changes, keep the position, otherwise use default null position
+    const position = newConfig.text ? globalTextConfig.position : { x: null, y: null };
+    const updatedConfig = { ...globalTextConfig, ...newConfig, position };
+
     setGlobalTextConfig(updatedConfig);
     setPhotos((prevPhotos) =>
       prevPhotos.map((photo) => ({ ...photo, config: updatedConfig }))
     );
-    if(activePhotoId) {
-      // Make sure the active photo also reflects the global change immediately
-       handleUpdatePhotoConfig(activePhotoId, updatedConfig);
-    }
   };
 
   const handleUpdatePhotoConfig = (id: string, newConfig: Partial<TextConfig>) => {
@@ -151,6 +169,13 @@ export function usePhotoEditor() {
         photo.id === id ? { ...photo, config: { ...photo.config, ...newConfig } } : photo
       )
     );
+    // When position is updated on one photo, apply it globally
+    if (newConfig.position) {
+       setGlobalTextConfig(prev => ({...prev, position: newConfig.position!}));
+       setPhotos((prevPhotos) =>
+        prevPhotos.map((p) => ({ ...p, config: {...p.config, position: newConfig.position!} }))
+      );
+    }
   };
 
   const handleSaveConfig = async () => {
@@ -188,13 +213,14 @@ export function usePhotoEditor() {
 
         await document.fonts.ready;
 
-        const { text, fontSize, color, position } = photo.config;
+        const { text, fontSize, color, position } = getTextConfigForPhoto(photo);
+        
         ctx.fillStyle = color;
         ctx.font = `${fontSize}px Orbitron`;
         ctx.textBaseline = 'top';
         ctx.shadowColor = "rgba(0,0,0,0.7)";
         ctx.shadowBlur = 4;
-        ctx.fillText(text, position.x, position.y);
+        ctx.fillText(text.toUpperCase(), position.x!, position.y!);
         
         resolve(canvas.toDataURL('image/jpeg'));
       };
@@ -249,10 +275,11 @@ export function usePhotoEditor() {
   };
 
   const activePhoto = photos.find((p) => p.id === activePhotoId);
+  const finalActivePhoto = activePhoto ? {...activePhoto, config: getTextConfigForPhoto(activePhoto) } : undefined;
 
   return {
-    photos,
-    activePhoto,
+    photos: photos.map(p => ({...p, config: getTextConfigForPhoto(p)})),
+    activePhoto: finalActivePhoto,
     globalTextConfig,
     isProcessing,
     handlePhotoUpload,

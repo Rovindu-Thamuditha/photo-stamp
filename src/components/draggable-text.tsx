@@ -74,8 +74,8 @@ export function DraggableText({
       const clampedX = Math.max(0, Math.min(newX, containerRect.width - textRect.width));
       const clampedY = Math.max(0, Math.min(newY, containerRect.height - textRect.height));
 
-      onPositionChange({ x: clampedX / scale, y: clampedY / scale });
-    }, [isDragging, containerRect, onPositionChange, scale]
+      onPositionChange({ x: clampedX, y: clampedY });
+    }, [isDragging, containerRect, onPositionChange]
   );
   
   const handlePointerUp = React.useCallback((e: PointerEvent) => {
@@ -96,21 +96,25 @@ export function DraggableText({
   }, [isDragging, handlePointerMove, handlePointerUp]);
 
   const { text, fontSize, color, position } = config;
+  
+  const textX = position.x ?? 0;
+  const textY = position.y ?? 0;
 
   return (
     <>
       <div
         ref={textRef}
         className={cn(
-          "font-overlay absolute cursor-move select-none whitespace-nowrap text-white transition-opacity",
+          "font-overlay absolute cursor-move select-none whitespace-nowrap text-white transition-opacity uppercase",
           isDragging ? "opacity-80" : "opacity-100"
         )}
         style={{
-          left: `${position.x * scale}px`,
-          top: `${position.y * scale}px`,
+          left: `${textX * scale}px`,
+          top: `${textY * scale}px`,
           fontSize: `${fontSize * scale}px`,
           color: color,
           textShadow: `0 0 ${4 * scale}px rgba(0,0,0,0.7)`,
+          transform: position.x === null ? 'translateX(-50%)' : 'none',
         }}
         onPointerDown={handlePointerDown}
       >

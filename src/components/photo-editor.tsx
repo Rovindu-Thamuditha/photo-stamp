@@ -32,9 +32,11 @@ export function PhotoEditor({
 
   const handlePositionChange = React.useCallback(
     (position: { x: number; y: number }) => {
-      onConfigChange(photo.id, { position });
+      if (!containerWidth) return;
+      const scale = getScale();
+      onConfigChange(photo.id, { position: { x: position.x / scale, y: position.y / scale } });
     },
-    [onConfigChange, photo.id]
+    [onConfigChange, photo.id, containerWidth]
   );
   
   const getScale = () => {
