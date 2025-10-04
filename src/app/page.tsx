@@ -13,7 +13,7 @@ import { SettingsPanel } from "@/components/settings-panel";
 import { PhotoUploader } from "@/components/photo-uploader";
 import { PhotoGallery } from "@/components/photo-gallery";
 import { PhotoEditor } from "@/components/photo-editor";
-import { usePhotoEditor } from "@/hooks/use-photo-editor";
+import { usePhotoEditor } from "@/hooks/use-photo-editor.tsx";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Settings } from "lucide-react";

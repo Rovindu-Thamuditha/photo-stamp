@@ -96,8 +96,8 @@ export function usePhotoEditor() {
           const url = URL.createObjectURL(blob);
           const img = new Image();
           
-          await new Promise((resolve, reject) => {
-            img.onload = resolve;
+          await new Promise<void>((resolve, reject) => {
+            img.onload = () => resolve();
             img.onerror = reject;
             img.src = url;
           });
