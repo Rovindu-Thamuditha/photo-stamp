@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "school-event-1",
+      "description": "Students at a science fair presenting their project.",
+      "imageUrl": "https://images.unsplash.com/photo-1554475901-4538ddfbccc2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzY2llbmNlJTIwZmFpcnxlbnwwfHx8fDE3NTk1NTI0MzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "science fair"
+    },
+    {
+      "id": "school-event-2",
+      "description": "Graduation ceremony with students in caps and gowns.",
+      "imageUrl": "https://images.unsplash.com/photo-1533854775446-95c4609da544?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxncmFkdWF0aW9uJTIwY2VyZW1vbnl8ZW58MHx8fHwxNzU5NDc1NzQxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "graduation ceremony"
+    },
+    {
+      "id": "school-event-3",
+      "description": "School sports day, with students competing in a race.",
+      "imageUrl": "https://images.unsplash.com/photo-1692443844015-463865d932a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzcG9ydHMlMjBkYXl8ZW58MHx8fHwxNzU5NDc4OTMyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sports day"
+    },
+    {
+      "id": "school-event-4",
+      "description": "A school orchestra performing on stage.",
+      "imageUrl": "https://images.unsplash.com/photo-1700308232146-99cdff546a7c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzY2hvb2wlMjBvcmNoZXN0cmF8ZW58MHx8fHwxNzU5NDQ5MTk4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "school orchestra"
+    }
+  ]
 }
