@@ -5,6 +5,7 @@ import {
   SidebarProvider,
   Sidebar,
   SidebarInset,
+  SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { AppHeader } from "@/components/app-header";
 import { SettingsPanel } from "@/components/settings-panel";
@@ -13,8 +14,8 @@ import { PhotoGallery } from "@/components/photo-gallery";
 import { PhotoEditor } from "@/components/photo-editor";
 import { usePhotoEditor } from "@/hooks/use-photo-editor";
 import { Card, CardContent } from "@/components/ui/card";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Button } from "@/components/ui/button";
+import { Settings } from "lucide-react";
 
 export default function Home() {
   const {
@@ -31,21 +32,32 @@ export default function Home() {
     handleUseSample,
   } = usePhotoEditor();
 
+  const hasPhotos = photos.length > 0;
+
   return (
     <SidebarProvider>
-      <Sidebar side="right" className="transition-all duration-300">
-        <SettingsPanel
-          config={globalTextConfig}
-          onConfigChange={handleUpdateGlobalConfig}
-          onSave={handleSaveConfig}
-          isSaving={isProcessing}
-        />
-      </Sidebar>
+      {hasPhotos && (
+        <Sidebar side="right" className="transition-all duration-300">
+          <SettingsPanel
+            config={globalTextConfig}
+            onConfigChange={handleUpdateGlobalConfig}
+            onSave={handleSaveConfig}
+            isSaving={isProcessing}
+          />
+        </Sidebar>
+      )}
       <SidebarInset className="bg-background/95">
         <div className="flex flex-col h-dvh">
-          <AppHeader />
+          <AppHeader>
+            {hasPhotos && (
+              <SidebarTrigger>
+                <Settings className="h-5 w-5" />
+                <span className="sr-only">Toggle settings</span>
+              </SidebarTrigger>
+            )}
+          </AppHeader>
           <main className="flex-1 overflow-auto p-4 md:p-6">
-            {photos.length === 0 ? (
+            {!hasPhotos ? (
               <div className="flex items-center justify-center h-full">
                 <Card className="w-full max-w-lg text-center">
                   <CardContent className="p-8 space-y-6">
