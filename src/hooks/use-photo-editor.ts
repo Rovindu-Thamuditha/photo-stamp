@@ -7,6 +7,7 @@ import { useToast } from "@/hooks/use-toast";
 import { db, storage } from "@/lib/firebase";
 import type { Photo, TextConfig } from "@/lib/types";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { ToastAction } from "@/components/ui/toast";
 
 const FIRESTORE_CONFIG_PATH = "configurations/global";
 
@@ -95,8 +96,8 @@ export function usePhotoEditor() {
           const url = URL.createObjectURL(blob);
           const img = new Image();
           
-          await new Promise((resolve, reject) => {
-            img.onload = resolve;
+          await new Promise<void>((resolve, reject) => {
+            img.onload = () => resolve();
             img.onerror = reject;
             img.src = url;
           });
@@ -227,9 +228,11 @@ export function usePhotoEditor() {
         title: "Success!",
         description: `Photo processed and saved to cloud.`,
         action: (
-          <a href={downloadURL} target="_blank" rel="noopener noreferrer">
-             View
-          </a>
+          <ToastAction altText="View" asChild>
+            <a href={downloadURL} target="_blank" rel="noopener noreferrer">
+              View
+            </a>
+          </ToastAction>
         ),
       });
 

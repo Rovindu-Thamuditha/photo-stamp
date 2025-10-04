@@ -228,7 +228,7 @@ export function usePhotoEditor() {
         title: "Success!",
         description: `Photo processed and saved to cloud.`,
         action: (
-          <ToastAction asChild>
+          <ToastAction altText="View" asChild>
             <a href={downloadURL} target="_blank" rel="noopener noreferrer">
               View
             </a>

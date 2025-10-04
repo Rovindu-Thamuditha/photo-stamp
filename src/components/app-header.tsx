@@ -11,11 +11,9 @@ export function AppHeader() {
         <LogoIcon className="h-7 w-7 text-primary" />
         <h1 className="text-lg font-semibold text-foreground">PhotoStamp</h1>
       </div>
-      <SidebarTrigger asChild>
-        <Button variant="ghost" size="icon">
-          <Settings className="h-5 w-5" />
-          <span className="sr-only">Toggle settings</span>
-        </Button>
+      <SidebarTrigger>
+        <Settings className="h-5 w-5" />
+        <span className="sr-only">Toggle settings</span>
       </SidebarTrigger>
     </header>
   );
